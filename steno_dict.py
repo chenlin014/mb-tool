@@ -66,6 +66,8 @@ def main():
     parser.add_argument('chordmap', help='并击表')
     parser.add_argument('table', nargs='?', help='码表', default=None)
     parser.add_argument('-nt', '--no-table', action='store_true')
+    parser.add_argument('-ch', '--chord-delim', default=' ')
+    parser.add_argument('-cd', '--code-delim', default=',')
     args = parser.parse_args()
 
     with open(args.system) as f:
@@ -84,10 +86,10 @@ def main():
 
         codes2chords = lambda codes: [keys_to_chord(
             set(key
-                for code in part
+                for code in chord.split(args.code_delim)
                     for key in code2keys[code][i%2]
                 ), system['key_order'])
-            for i, part in enumerate(codes.split(' '))]
+            for i, chord in enumerate(codes.split(args.chord_delim))]
 
         table = read_table(args.table, args.delimiter)
 
@@ -97,9 +99,7 @@ def main():
                 for i, acts in enumerate(codes[1:-1].split(','))]
             codes = ''
         else:
-            chords = []
-
-        chords = codes2chords(codes)
+            chords = codes2chords(codes)
 
         strokes = [(lchord, rchord) for lchord, rchord in zip(chords[::2], chords[1::2])]
 

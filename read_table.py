@@ -3,7 +3,7 @@ import sys, csv
 DEFAULT_DELIM = '\t'
 DEFAULT_ENC = 'utf-8'
 
-def table_from_file(path: str, delimiter=DEFAULT_DELIM, encoding='utf-8'):
+def table_from_file(path: str, delimiter=DEFAULT_DELIM, encoding=DEFAULT_ENC):
     with open(path, encoding=encoding) as f:
         reader = csv.reader((line for line in
             f.read().splitlines() if line.strip()),
@@ -16,7 +16,7 @@ def table_from_stdin(delimiter='\t'):
         delimiter=delimiter)
     return [row for row in reader]
 
-def read_table(path=None, delimiter=None, encoding='utf-8'):
+def read_table(path=None, delimiter=None, encoding=DEFAULT_ENC):
     if not path:
         if not delimiter:
             delimiter = DEFAULT_DELIM
@@ -30,4 +30,4 @@ def read_table(path=None, delimiter=None, encoding='utf-8'):
         else:
             delimiter = DEFAULT_DELIM
 
-    return table_from_file(path, delimiter)
+    return table_from_file(path, delimiter, encoding)
