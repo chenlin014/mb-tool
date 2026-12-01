@@ -31,7 +31,8 @@ def main():
         help='顯示重碼率')
     args = parser.parse_args()
 
-    mb = read_table(args.table, args.delimiter)
+    mb = [(text, code) for text, code, *_ in
+          read_table(args.table, args.delimiter)]
 
     if args.reverse:
         mb = [(code, text) for text, code in mb]
